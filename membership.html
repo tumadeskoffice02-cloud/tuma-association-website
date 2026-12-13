@@ -363,9 +363,10 @@
       } catch (error) {
         console.error("TUMA application submission error:", error);
         message.textContent =
-          error.code === "42501"
-            ? "Submission is currently blocked by database permissions. Please contact TUMA desk office."
-            : "We could not submit your application. Please try again later or contact TUMA desk office.";
+          "Submission failed (" + (error.code || "unknown") + "): " +
+          (error.message || "Unknown error") +
+          (error.details ? " — " + error.details : "") +
+          (error.hint ? " — Hint: " + error.hint : "");
         message.style.color = "#8a4b00";
       } finally {
         submitButton.disabled = false;
