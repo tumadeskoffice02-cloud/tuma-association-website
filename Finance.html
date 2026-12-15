@@ -395,117 +395,81 @@
     TUMA Association • Finance Management
   </footer>
 
-  <script>
-    const STORAGE_KEY = "tuma_finance_demo_v1";
-    const form = document.getElementById("transactionForm");
-    const money = value => "₦" + value.toLocaleString("en-NG", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const supabase = createClient('https://hhmegtbfgyjbsiuwozpq.supabase.co', 'sb_publishable_dTyN0hMfFisKrO965XCN1g_ARyIKyCX');
+    const form = document.getElementById('transactionForm');
+    const message = document.getElementById('message');
+    const tbody = document.getElementById('records');
+    const main = document.querySelector('main');
+    main.style.display = 'none';
+    const money = value => '₦' + Number(value).toLocaleString('en-NG', {minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('date').value = new Date().toISOString().slice(0,10);
 
-    let transactions = [];
-
-    // Temporary demo records only. No real financial data should be entered.
-    try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      transactions = saved ? JSON.parse(saved) : [];
-      if (!Array.isArray(transactions)) transactions = [];
-    } catch (error) {
-      transactions = [];
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) {
+      window.location.replace('login.html');
+    } else if (userData.user.app_metadata?.role !== 'admin') {
+      await supabase.auth.signOut();
+      message.textContent = 'Access denied. Administrator role is required.';
+      message.classList.add('error');
+    } else {
+      main.style.display = 'block';
+      await render();
     }
 
-    document.getElementById("date").value =
-      new Date().toISOString().slice(0, 10);
-
-    function saveDemo() {
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
-      } catch (error) {
-        document.getElementById("message").textContent =
-          "Browser storage is unavailable. Records may not persist.";
+    async function render() {
+      message.textContent = 'Loading finance records…';
+      const { data, error } = await supabase.from('tuma_finance_records').select('*').order('transaction_date', {ascending:false});
+      if (error) {
+        message.textContent = 'Ledger database is not ready: ' + error.message + '. Run the SQL setup script in the repository Supabase folder.';
+        message.classList.add('error');
+        return;
       }
-    }
-
-    function render() {
-      const income = transactions
-        .filter(t => t.type === "income")
-        .reduce((sum, t) => sum + t.amount, 0);
-
-      const expenses = transactions
-        .filter(t => t.type === "expense")
-        .reduce((sum, t) => sum + t.amount, 0);
-
-      document.getElementById("income").textContent = money(income);
-      document.getElementById("expenses").textContent = money(expenses);
-      document.getElementById("balance").textContent = money(income - expenses);
-
-      const tbody = document.getElementById("records");
+      const transactions = data || [];
+      const income = transactions.filter(t => t.transaction_type === 'income').reduce((sum,t)=>sum+Number(t.amount),0);
+      const expenses = transactions.filter(t => t.transaction_type === 'expense').reduce((sum,t)=>sum+Number(t.amount),0);
+      document.getElementById('income').textContent = money(income);
+      document.getElementById('expenses').textContent = money(expenses);
+      document.getElementById('balance').textContent = money(income-expenses);
       tbody.replaceChildren();
-
       if (!transactions.length) {
-        const row = tbody.insertRow();
-        const cell = row.insertCell();
-        cell.colSpan = 5;
-        cell.textContent = "No transactions recorded yet.";
-        return;
+        const row = tbody.insertRow(); const cell = row.insertCell(); cell.colSpan=5; cell.textContent='No transactions recorded yet.';
       }
-
-      [...transactions].reverse().forEach(t => {
-        const row = tbody.insertRow();
-        [t.date, t.type === "income" ? "Income" : "Expense",
-          t.category + " — " + t.description, money(t.amount)]
-          .forEach(value => {
-            const cell = row.insertCell();
-            cell.textContent = value;
-          });
-
-        const actionCell = row.insertCell();
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "gold";
-        button.textContent = "Delete";
-        button.addEventListener("click", () => {
-          if (confirm("Delete this demo transaction?")) {
-            transactions = transactions.filter(item => item.id !== t.id);
-            saveDemo();
-            render();
-          }
-        });
-        actionCell.appendChild(button);
+      transactions.forEach(t => {
+        const row=tbody.insertRow();
+        [t.transaction_date, t.transaction_type === 'income' ? 'Income':'Expense', t.category+' — '+t.description, money(t.amount)].forEach(value=>{const cell=row.insertCell();cell.textContent=value});
+        const action=row.insertCell();const button=document.createElement('button');button.type='button';button.className='gold';button.textContent='Delete';
+        button.addEventListener('click',async()=>{if(!confirm('Delete this finance transaction?'))return;const{error}=await supabase.from('tuma_finance_records').delete().eq('id',t.id);if(error){message.textContent='Delete failed: '+error.message;message.classList.add('error')}else await render()});
+        action.appendChild(button);
       });
+      message.textContent = transactions.length + ' transaction(s) loaded from the shared database.';
+      message.classList.remove('error');
     }
 
-    form.addEventListener("submit", event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-
-      const amount = Number(document.getElementById("amount").value);
-      const description = document.getElementById("description").value.trim();
-
+      const amount = Number(document.getElementById('amount').value);
+      const description = document.getElementById('description').value.trim();
       if (!Number.isFinite(amount) || amount <= 0 || !description) {
-        document.getElementById("message").textContent =
-          "Enter a valid amount and description.";
+        message.textContent = 'Enter a valid amount and description.';
+        message.classList.add('error');
         return;
       }
-
-      transactions.push({
-        id: Date.now().toString() + Math.random().toString(36).slice(2),
-        type: document.getElementById("type").value,
+      const payload = {
+        transaction_type: document.getElementById('type').value,
         amount,
-        date: document.getElementById("date").value,
-        category: document.getElementById("category").value,
-        description
-      });
-
-      saveDemo();
-      render();
-      form.reset();
-      document.getElementById("date").value =
-        new Date().toISOString().slice(0, 10);
-      document.getElementById("message").textContent =
-        "Demo transaction added in this browser session.";
+        transaction_date: document.getElementById('date').value,
+        category: document.getElementById('category').value,
+        description,
+        created_by: userData.user.id
+      };
+      message.textContent='Saving finance transaction…';
+      const { error } = await supabase.from('tuma_finance_records').insert(payload);
+      if(error){message.textContent='Save failed: '+error.message+'. Apply the finance SQL setup and check RLS permissions.';message.classList.add('error');return}
+      form.reset();document.getElementById('date').value=new Date().toISOString().slice(0,10);
+      await render();
     });
-
-    render();
   </script>
 </body>
 </html>
