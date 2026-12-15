@@ -2,341 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUMA | Admin Dashboard</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TUMA | Administrator Dashboard</title>
   <style>
-    :root {
-      --navy: #102746;
-      --gold: #d9ad45;
-      --light: #f3f6fb;
---white: #ffffff;
-      --text: #263449;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--light);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 22px 16px;
-      border-bottom: 4px solid var(--gold);
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-
-    header p {
-      margin: 0;
-      color: #e4eaf2;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px 16px;
-    }
-
-    .welcome {
-      margin-bottom: 22px;
-    }
-
-    .welcome h2 {
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--white);
-      padding: 22px;
-      border-radius: 12px;
-      border-left: 5px solid var(--gold);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-    }
-
-    .number {
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--navy);
-    }
-
-    .notice {
-      background: #fff7df;
-      border: 1px solid #e7c96f;
-      padding: 16px;
-      border-radius: 10px;
-      margin-top: 24px;
-      line-height: 1.6;
-    }
-
-    .section {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 22px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .section h2 {
-      color: var(--navy);
-      margin-top: 0;
-    }
-
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUMA | Admin Dashboard</title>
-
-  <style>
-    :root {
-      --navy: #102746;
-      --gold: #d9ad45;
-      --light: #f3f6fb;
-      --white: #ffffff;
-      --text: #263449;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--light);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 22px 16px;
-      border-bottom: 4px solid var(--gold);
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-
-    header p {
-      margin: 0;
-      color: #e4eaf2;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px 16px;
-    }
-
-    .welcome {
-      margin-bottom: 22px;
-    }
-
-    .welcome h2 {
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--white);
-      padding: 22px;
-      border-radius: 12px;
-      border-left: 5px solid var(--gold);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-    }
-
-    .number {
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--navy);
-    }
-
-    .notice {
-      background: #fff7df;
-      border: 1px solid #e7c96f;
-      padding: 16px;
-      border-radius: 10px;
-      margin-top: 24px;
-      line-height: 1.6;
-    }
-
-    .section {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 22px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .section h2 {
-      color: var(--navy);
-      margin-top: 0;
-    }
-
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    .menu-item {
-      display: block;
-      padding: 16px;
-      background: var(--light);
-      border-radius: 8px;
-      border: 1px solid #e0e6ef;
-      font-weight: bold;
-      text-decoration: none;
-      color: var(--navy);
-    }
-
-    .menu-item span {
-      display: block;
-      margin-top: 7px;
-      font-size: 13px;
-      font-weight: normal;
-      color: #53647b;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 12px;
-      color: #65738a;
-      font-size: 13px;
-    }
+    :root { --navy:#102746; --gold:#d9ad45; --light:#f3f6fb; --white:#fff; --text:#263449; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--light); color:var(--text); }
+    header { background:var(--navy); color:white; padding:20px 16px; border-bottom:4px solid var(--gold); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    header h1 { margin:0 0 6px; font-size:23px; } header p { margin:0; color:#e4eaf2; }
+    header button { background:var(--gold); color:var(--navy); border:0; border-radius:8px; padding:11px 15px; font-weight:bold; cursor:pointer; }
+    .container { max-width:1100px; margin:auto; padding:22px 16px; }
+    .welcome { margin-bottom:22px; } .welcome h2 { color:var(--navy); margin-bottom:8px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; }
+    .card,.section { background:white; padding:20px; border-radius:12px; border-left:5px solid var(--gold); box-shadow:0 3px 12px #0000000a; }
+    .card h3 { margin:0 0 12px; font-size:15px; } .number { font-size:28px; font-weight:bold; color:var(--navy); }
+    .section { margin-top:22px; border-left:0; } .section h2 { color:var(--navy); margin-top:0; }
+    .notice { background:#fff7df; border:1px solid #e7c96f; padding:14px; border-radius:10px; margin-top:22px; line-height:1.6; }
+    .status { margin:12px 0; color:#52627a; } .error { color:#9b1c1c; }
+    .table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; min-width:680px; }
+    th,td { text-align:left; padding:12px; border-bottom:1px solid #e5eaf1; font-size:14px; } th { color:var(--navy); background:#f7f9fc; }
+    .action { border:0; border-radius:7px; padding:8px 10px; background:var(--navy); color:white; font-weight:bold; cursor:pointer; }
+    .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+    .menu-item { display:block; padding:15px; background:var(--light); border-radius:8px; border:1px solid #e0e6ef; font-weight:bold; text-decoration:none; color:var(--navy); }
+    .menu-item span { display:block; margin-top:7px; font-size:13px; font-weight:normal; color:#53647b; }
+    footer { text-align:center; padding:24px 12px; color:#65738a; font-size:13px; }
+    #dashboard { display:none; }
   </style>
 </head>
-
 <body>
-
   <header>
-    <h1>TUMA Association</h1>
-    <p>Administration Dashboard</p>
+    <div><h1>TUMA Association</h1><p>Administration Dashboard · Secure area</p></div>
+    <button id="signOutButton" type="button">Sign out</button>
   </header>
-
-  <main class="container">
-
-    <div class="welcome">
-      <h2>Welcome to TUMA Admin Dashboard</h2>
-      <p>Manage association activities from one place.</p>
-    </div>
-
+  <main class="container" id="dashboard">
+    <div class="welcome"><h2>Welcome to TUMA Admin Dashboard</h2><p>Manage membership applications and association operations.</p></div>
     <div class="cards">
-
-      <div class="card">
-        <h3>👥 Total Members</h3>
-        <div class="number">—</div>
-        <p>Member records will appear here.</p>
-      </div>
-
-      <div class="card">
-        <h3>📝 Pending Applications</h3>
-        <div class="number">—</div>
-        <p>Applications awaiting review.</p>
-      </div>
-
-      <div class="card">
-        <h3>✅ Approved Members</h3>
-        <div class="number">—</div>
-        <p>Approved membership records.</p>
-      </div>
-
-      <div class="card">
-        <h3>💰 Finance Records</h3>
-        <div class="number">—</div>
-        <p>Financial reports will appear here.</p>
-      </div>
-
+      <div class="card"><h3>📋 Total Applications</h3><div class="number" id="totalCount">—</div><p>Records returned from the applications database.</p></div>
+      <div class="card"><h3>📝 Pending Applications</h3><div class="number" id="pendingCount">—</div><p>Awaiting executive review.</p></div>
+      <div class="card"><h3>✅ Approved Members</h3><div class="number" id="approvedCount">—</div><p>Approved application records.</p></div>
+      <div class="card"><h3>💰 Finance Records</h3><div class="number">Not connected</div><p>Finance schema and policies still require setup.</p></div>
     </div>
-
-    <div class="section">
+    <section class="section">
+      <h2>Membership Applications</h2>
+      <p>Applications are retrieved from the Supabase <code>Applications</code> table. Approval actions require database policies to permit authorized administrators.</p>
+      <div id="dataMessage" class="status" role="status" aria-live="polite">Loading application records…</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Applicant</th><th>Email</th><th>Phone</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="applicationsBody"></tbody>
+      </table></div>
+    </section>
+    <section class="section">
       <h2>Management Menu</h2>
-
       <div class="menu">
-        <a class="menu-item" href="membership.html">
-          📝 Membership Applications
-          <span>Review the membership application page.</span>
-        </a>
-
-        <a class="menu-item" href="index.html">
-          🌐 Public Website
-          <span>Return to the TUMA homepage.</span>
-        </a>
-
-        <div class="menu-item">
-          🪪 Digital ID Cards
-          <span>Planned feature.</span>
-        </div>
-
-        <div class="menu-item">
-          💰 Finance Management
-          <span>Planned feature.</span>
-        </div>
-
-        <div class="menu-item">
-          🗳️ Elections
-          <span>Planned feature.</span>
-        </div>
-
-        <div class="menu-item">
-          ⚙️ System Settings
-          <span>Planned feature.</span>
-        </div>
+        <a class="menu-item" href="membership.html">📝 Membership Applications<span>Open the registration form.</span></a>
+        <a class="menu-item" href="index.html">🌐 Public Website<span>Return to TUMA homepage.</span></a>
+        <div class="menu-item">🪪 Digital ID Cards<span>Module not yet connected.</span></div>
+        <div class="menu-item">💰 Finance Management<span>Module and secure finance policies still need setup.</span></div>
+        <div class="menu-item">🗳️ Elections<span>Voting module not yet connected.</span></div>
+        <div class="menu-item">⚙️ System Settings<span>Settings module not yet connected.</span></div>
       </div>
-    </div>
-
-    <div class="notice">
-      <strong>Important security notice:</strong>
-      This is currently a visual dashboard demonstration.
-      It has no administrator login and is not connected to the database.
-      Do not use it to manage confidential member or financial information
-      until secure authentication and access permissions are implemented.
-    </div>
-
+    </section>
+    <div class="notice"><strong>Security:</strong> Access is gated by Supabase user app metadata role set to <code>admin</code>. Data safety also depends on correct Supabase Row Level Security (RLS) policies. Do not rely on page gating alone to protect database records.</div>
   </main>
+  <div class="container" id="accessMessage"><div class="notice">Verifying administrator session…</div></div>
+  <footer>© 2026 The United Minds Association (TUMA)<br>Unity • Education • Service • Progress</footer>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const SUPABASE_URL = 'https://hhmegtbfgyjbsiuwozpq.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_dTyN0hMfFisKrO965XCN1g_ARyIKyCX';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const dashboard = document.getElementById('dashboard');
+    const accessMessage = document.getElementById('accessMessage');
+    const dataMessage = document.getElementById('dataMessage');
+    const body = document.getElementById('applicationsBody');
 
-  <footer>
-    &copy; 2026 The United Minds Association (TUMA)
-    <br>Unity • Education • Service • Progress
-  
+    function showMessage(message, isError = false) {
+      dataMessage.textContent = message;
+      dataMessage.className = isError ? 'status error' : 'status';
+    }
+    function cell(row, value) {
+      const td = document.createElement('td');
+      td.textContent = value == null || value === '' ? '—' : String(value);
+      row.appendChild(td);
+      return td;
+    }
+    async function loadApplications() {
+      showMessage('Loading application records…');
+      const { data, error } = await supabase.from('Applications').select('*').order('created_at', { ascending:false });
+      if (error) {
+        showMessage('Database read blocked or failed: ' + error.message + '. Check table name and RLS policies in Supabase.', true);
+        return;
+      }
+      const records = data || [];
+      const pending = records.filter(item => String(item.status || 'pending').toLowerCase() === 'pending');
+      const approved = records.filter(item => String(item.status || '').toLowerCase() === 'approved');
+      document.getElementById('totalCount').textContent = records.length;
+      document.getElementById('pendingCount').textContent = pending.length;
+      document.getElementById('approvedCount').textContent = approved.length;
+      body.replaceChildren();
+      records.forEach(item => {
+        const tr = document.createElement('tr');
+        cell(tr, item.full_name || item.fullName);
+        cell(tr, item.email);
+        cell(tr, item.phone);
+        cell(tr, item.position || item.category);
+        cell(tr, item.status || 'pending');
+        const actionCell = document.createElement('td');
+        const currentStatus = String(item.status || 'pending').toLowerCase();
+        if (currentStatus === 'pending' && item.id) {
+          const button = document.createElement('button');
+          button.className = 'action';
+          button.textContent = 'Approve';
+          button.addEventListener('click', async () => {
+            if (!confirm('Approve this membership application?')) return;
+            button.disabled = true;
+            const { error: updateError } = await supabase.from('Applications').update({ status:'approved' }).eq('id', item.id);
+            if (updateError) {
+              alert('Approval failed: ' + updateError.message + '. Check the administrator UPDATE policy.');
+              button.disabled = false;
+            } else {
+              await loadApplications();
+            }
+          });
+          actionCell.appendChild(button);
+        } else {
+          actionCell.textContent = 'Reviewed';
+        }
+        tr.appendChild(actionCell);
+        body.appendChild(tr);
+      });
+      showMessage(records.length + ' application record(s) loaded.');
+    }
 
-
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    const user = userData?.user;
+    if (userError || !user) {
+      window.location.replace('login.html');
+    } else if (user.app_metadata?.role !== 'admin') {
+      await supabase.auth.signOut();
+      accessMessage.innerHTML = '<div class="notice"><strong>Access denied.</strong> This account is not assigned the administrator role. Please contact the TUMA system owner.</div>';
+      document.getElementById('signOutButton').textContent = 'Back to login';
+      document.getElementById('signOutButton').onclick = () => window.location.href = 'login.html';
+    } else {
+      accessMessage.style.display = 'none';
+      dashboard.style.display = 'block';
+      await loadApplications();
+    }
+    document.getElementById('signOutButton').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
